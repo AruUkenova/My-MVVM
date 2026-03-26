@@ -1,11 +1,12 @@
+import '../params/task_params.dart';
 import '../repositories/task_repository.dart';
 
-class DeleteTask {
+class DeleteTaskUseCase {
   final TaskRepository repository;
 
-  DeleteTask(this.repository);
+  DeleteTaskUseCase(this.repository);
 
-  Future<void> call(String id) async {
-    await repository.deleteTask(id);
+  Future<void> call(DeleteTaskParams params) async {
+    await repository.deleteTask(params);
   }
 }

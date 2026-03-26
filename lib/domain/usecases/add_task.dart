@@ -1,12 +1,12 @@
-import '../entities/task_entity.dart';
+import '../params/task_params.dart';
 import '../repositories/task_repository.dart';
 
-class AddTask {
+class AddTaskUseCase {
   final TaskRepository repository;
 
-  AddTask(this.repository);
+  AddTaskUseCase(this.repository);
 
-  Future<void> call(TaskEntity task) async {
-    await repository.addTask(task);
+  Future<void> call(AddTaskParams params) async {
+    await repository.addTask(params);
   }
 }

@@ -1,11 +1,12 @@
+import '../params/task_params.dart';
 import '../repositories/task_repository.dart';
 
-class ToggleTaskStatus {
+class ToggleTaskStatusUseCase {
   final TaskRepository repository;
 
-  ToggleTaskStatus(this.repository);
+  ToggleTaskStatusUseCase(this.repository);
 
-  Future<void> call(String id) async {
-    await repository.toggleTaskStatus(id);
+  Future<void> call(ToggleTaskStatusParams params) async {
+    await repository.toggleTaskStatus(params);
   }
 }

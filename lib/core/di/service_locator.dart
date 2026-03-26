@@ -12,23 +12,19 @@ import '../../presentation/viewmodels/task_view_model.dart';
 final sl = GetIt.instance;
 
 Future<void> setupLocator() async {
-  // DataSource
   sl.registerLazySingleton<TaskLocalDataSource>(
     () => TaskLocalDataSourceImpl(),
   );
 
-  // Repository
   sl.registerLazySingleton<TaskRepository>(
     () => TaskRepositoryImpl(sl()),
   );
 
-  // UseCases
-  sl.registerLazySingleton(() => GetTasks(sl()));
-  sl.registerLazySingleton(() => AddTask(sl()));
-  sl.registerLazySingleton(() => DeleteTask(sl()));
-  sl.registerLazySingleton(() => ToggleTaskStatus(sl()));
+  sl.registerLazySingleton(() => GetTasksUseCase(sl()));
+  sl.registerLazySingleton(() => AddTaskUseCase(sl()));
+  sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
+  sl.registerLazySingleton(() => ToggleTaskStatusUseCase(sl()));
 
-  // ViewModel
   sl.registerFactory(
     () => TaskViewModel(
       getTasksUseCase: sl(),

@@ -12,7 +12,7 @@ class TaskLocalDataSourceImpl implements TaskLocalDataSource {
 
   @override
   Future<List<TaskModel>> getTasks() async {
-    return _tasks;
+    return List<TaskModel>.from(_tasks);
   }
 
   @override
@@ -28,6 +28,7 @@ class TaskLocalDataSourceImpl implements TaskLocalDataSource {
   @override
   Future<void> toggleTaskStatus(String id) async {
     final index = _tasks.indexWhere((task) => task.id == id);
+
     if (index != -1) {
       final oldTask = _tasks[index];
       _tasks[index] = TaskModel(

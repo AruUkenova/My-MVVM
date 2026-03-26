@@ -15,10 +15,13 @@ class _TaskPageState extends State<TaskPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      // ignore: use_build_context_synchronously
-      context.read<TaskViewModel>().loadTasks();
-    });
+    context.read<TaskViewModel>().loadTasks();
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 
   @override
